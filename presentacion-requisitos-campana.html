@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requisitos de campaña | Leasing Tim</title>
+  <meta name="description" content="Presentación interactiva de requisitos para la campaña de Google Ads de Leasing Tim.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #b62027;
+      --red-dark: #7a151b;
+      --red-soft: #f7dee0;
+      --ink: #161616;
+      --ink-soft: #332e2e;
+      --muted: #6b6a6a;
+      --line: rgba(22,22,22,.12);
+      --paper: #fff;
+      --paper-alt: #f8f7f6;
+      --shadow: 0 18px 54px rgba(22,22,22,.13);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { background: var(--ink); color: var(--ink); font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    button { font: inherit; }
+    .skip-link { position: fixed; left: 16px; top: -48px; z-index: 20; padding: 10px 14px; border-radius: 999px; background: var(--ink); color: #fff; }
+    .skip-link:focus { top: 16px; }
+    .deck { min-height: 100vh; display: grid; grid-template-rows: 1fr auto; }
+    .stage { position: relative; min-height: 0; overflow: hidden; background: var(--paper); }
+    .progress { position: absolute; z-index: 5; left: 0; top: 0; height: 4px; width: 100%; background: rgba(22,22,22,.08); }
+    .progress span { display: block; width: 10%; height: 100%; background: var(--red); transition: width .25s ease; }
+    .brand-lockup { position: absolute; z-index: 5; top: 28px; left: 5vw; }
+    .brand-lockup img { width: 164px; max-height: 50px; object-fit: contain; object-position: left center; }
+    .slide { position: absolute; inset: 0; display: grid; align-content: center; padding: 8vh 10vw 7vh; opacity: 0; pointer-events: none; transform: translateX(3%); transition: opacity .25s ease, transform .25s ease; overflow-y: auto; }
+    .slide.is-active { opacity: 1; pointer-events: auto; transform: translateX(0); }
+    .slide.is-before { transform: translateX(-3%); }
+    .slide--dark { background: var(--ink); color: #fff; }
+    .slide--soft { background: var(--paper-alt); }
+    .eyebrow { margin: 0 0 18px; color: var(--red); font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; font-family: Sora, system-ui, sans-serif; letter-spacing: -.045em; }
+    h1 { max-width: 9.5ch; font-size: clamp(3rem, 7vw, 6.8rem); line-height: .98; }
+    h2 { max-width: 18ch; font-size: clamp(2.1rem, 4.4vw, 4.4rem); line-height: 1.03; }
+    h3 { font-size: clamp(1rem, 1.8vw, 1.45rem); line-height: 1.15; }
+    p { margin: 0; line-height: 1.55; }
+    .lead { max-width: 58ch; margin-top: 24px; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.3rem); }
+    .slide--dark .lead, .slide--dark .body-copy { color: rgba(255,255,255,.73); }
+    .title-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .75fr); align-items: center; gap: 8vw; }
+    .title-mark { position: relative; min-height: 360px; display: grid; place-items: center; }
+    .title-mark::before, .title-mark::after { content: ''; position: absolute; clip-path: polygon(0 0, 100% 31%, 17% 100%); }
+    .title-mark::before { width: 270px; height: 180px; top: 38px; right: 8%; background: linear-gradient(140deg, var(--red), var(--red-dark)); transform: rotate(-8deg); }
+    .title-mark::after { width: 225px; height: 150px; right: 0; bottom: 24px; background: #303030; transform: rotate(-8deg); }
+    .title-mark__center { position: relative; z-index: 1; width: min(300px, 70%); padding: 32px 28px; background: rgba(255,255,255,.92); box-shadow: var(--shadow); }
+    .title-mark__center strong { display: block; font-family: Sora; font-size: 2.1rem; letter-spacing: -.07em; }
+    .title-mark__center span { display: block; margin-top: 10px; color: var(--red); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .title-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 36px; color: var(--muted); font-size: .9rem; }
+    .title-meta strong { color: var(--ink); }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 6vw, 90px); align-items: center; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 38px; }
+    .stat { padding: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.72); }
+    .stat strong { display: block; color: var(--red); font-family: Sora; font-size: clamp(1.7rem, 3vw, 2.8rem); letter-spacing: -.06em; }
+    .stat span { display: block; margin-top: 7px; color: var(--muted); font-size: .85rem; line-height: 1.35; }
+    .quote { padding-left: 26px; border-left: 4px solid var(--red); }
+    .quote p { max-width: 24ch; color: var(--ink); font-family: Sora; font-size: clamp(1.5rem, 2.6vw, 2.7rem); line-height: 1.13; letter-spacing: -.04em; }
+    .quote small { display: block; margin-top: 18px; color: var(--muted); }
+    .list { display: grid; gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .list li { position: relative; padding-left: 25px; line-height: 1.45; }
+    .list li::before { content: ''; position: absolute; top: .62em; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+    .list strong { color: var(--ink); }
+    .slide--dark .list strong, .slide--dark h2, .slide--dark h3 { color: #fff; }
+    .asset-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 38px; }
+    .asset { min-height: 126px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(22,22,22,.05); }
+    .asset:nth-child(1), .asset:nth-child(4) { color: var(--ink); }
+    .asset:nth-child(2), .asset:nth-child(5) { background: var(--ink); color: #fff; }
+    .asset:nth-child(3), .asset:nth-child(6) { background: var(--red); color: #fff; }
+    .asset small { color: inherit; opacity: .65; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+    .asset strong { font-family: Sora; font-size: 1.05rem; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .filter-box { padding: 24px; border-top: 3px solid var(--red); background: #fff; box-shadow: var(--shadow); }
+    .filter-box h3 { margin-bottom: 8px; }
+    .filter-box p { color: var(--muted); font-size: .95rem; }
+    .filter-box--dark { background: var(--ink); color: #fff; }
+    .filter-box--dark p { color: rgba(255,255,255,.68); }
+    .details { margin-top: 18px; }
+    .details summary { cursor: pointer; color: var(--red); font-size: .9rem; font-weight: 800; }
+    .details ul { margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+    .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); align-items: stretch; margin-top: 42px; }
+    .pipeline-step { position: relative; padding: 22px 18px; min-height: 150px; background: #fff; border: 1px solid rgba(255,255,255,.18); }
+    .pipeline-step:not(:last-child)::after { content: '→'; position: absolute; z-index: 2; top: 50%; right: -16px; transform: translateY(-50%); color: var(--red); font-size: 2rem; font-weight: 800; }
+    .pipeline-step:nth-child(odd) { background: #262626; }
+    .pipeline-step:nth-child(even) { background: var(--red-dark); }
+    .pipeline-step span { display: block; margin-bottom: 26px; color: rgba(255,255,255,.58); font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
+    .pipeline-step strong { display: block; color: #fff; font-family: Sora; font-size: 1rem; line-height: 1.2; }
+    .form-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 7vw; align-items: start; }
+    .form-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .form-field { padding: 16px; background: #fff; border: 1px solid var(--line); }
+    .form-field small { display: block; margin-bottom: 8px; color: var(--red); font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .form-field strong { font-size: .9rem; }
+    .form-field--full { grid-column: 1 / -1; }
+    .measure { display: grid; grid-template-columns: .85fr 1.15fr; gap: 6vw; align-items: center; }
+    .measure-ring { width: min(300px, 70vw); aspect-ratio: 1; margin: auto; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--red) 0 70%, var(--ink) 70% 84%, #e4e2e2 84% 100%); }
+    .measure-ring::after { content: ''; width: 68%; height: 68%; border-radius: 50%; background: var(--paper-alt); }
+    .measure-ring__label { position: absolute; z-index: 1; text-align: center; }
+    .measure-ring__label strong { display: block; font-family: Sora; font-size: 2rem; }
+    .measure-ring__label span { color: var(--muted); font-size: .8rem; }
+    .measure-ring-wrap { position: relative; }
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin-top: 32px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; color: var(--ink-soft); }
+    .check input { position: absolute; opacity: 0; }
+    .check i { flex: 0 0 20px; width: 20px; height: 20px; border: 1px solid var(--red); border-radius: 50%; }
+    .check input:checked + i { background: var(--red); box-shadow: inset 0 0 0 4px var(--paper); }
+    .check input:checked ~ span { color: var(--muted); text-decoration: line-through; }
+    .slide-footer { position: absolute; left: 5vw; right: 5vw; bottom: 24px; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .78rem; }
+    .slide--dark .slide-footer { color: rgba(255,255,255,.58); }
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 5vw; background: #101010; color: #fff; }
+    .control-group { display: flex; align-items: center; gap: 8px; }
+    .control-button { width: 42px; height: 38px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: transparent; color: #fff; cursor: pointer; }
+    .control-button:hover, .control-button:focus-visible { border-color: var(--red); background: var(--red); }
+    .presentation-link { display: inline-flex; align-items: center; justify-content: center; margin-top: 28px; padding: 15px 22px; border-radius: 999px; background: var(--red); color: #fff; font-family: Sora, system-ui, sans-serif; font-weight: 700; box-shadow: 0 12px 28px rgba(182,32,39,.24); transition: background .2s ease, transform .2s ease; }
+    .presentation-link:hover, .presentation-link:focus-visible { background: var(--red-dark); transform: translateY(-1px); }
+    .dots { display: flex; gap: 7px; align-items: center; }
+    .dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.3); cursor: pointer; }
+    .dot.is-active { width: 24px; border-radius: 99px; background: var(--red); }
+    .hint { color: rgba(255,255,255,.5); font-size: .78rem; }
+    @media (max-width: 860px) {
+      body { overflow: auto; }
+      .stage { min-height: calc(100vh - 70px); }
+      .slide { position: relative; min-height: calc(100vh - 70px); padding: 90px 7vw 80px; display: none; overflow-y: auto; }
+      .slide.is-active { display: grid; }
+      .title-layout, .grid-2, .form-layout, .measure { grid-template-columns: 1fr; gap: 36px; }
+      .title-mark { min-height: 260px; order: -1; }
+      .title-mark::before { width: 200px; height: 130px; }
+      .title-mark::after { width: 170px; height: 110px; }
+      .title-mark__center { width: 240px; padding: 24px; }
+      .asset-map, .pipeline { grid-template-columns: 1fr 1fr; }
+      .pipeline-step:not(:last-child)::after { display: none; }
+      .pipeline-step { min-height: 110px; }
+      .pipeline-step span { margin-bottom: 14px; }
+      .filters, .checklist { grid-template-columns: 1fr; }
+      .slide-footer { left: 7vw; right: 7vw; bottom: 18px; }
+      .hint { display: none; }
+    }
+    @media (max-width: 500px) {
+      h1 { font-size: 3.2rem; }
+      h2 { font-size: 2.35rem; }
+      .stat-row { grid-template-columns: 1fr; }
+      .asset-map { grid-template-columns: 1fr; }
+      .form-columns { grid-template-columns: 1fr; }
+      .form-field--full { grid-column: auto; }
+      .brand-lockup { top: 18px; }
+      .brand-lockup img { width: 135px; }
+    }
+    @media print {
+      body { overflow: visible; background: #fff; }
+      .stage { overflow: visible; }
+      .slide, .slide.is-active { position: relative; display: grid; min-height: 100vh; page-break-after: always; opacity: 1; transform: none; }
+      .controls, .progress { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#slide-1">Saltar a la presentación</a>
+  <main class="deck" id="deck" aria-label="Presentación de requisitos de campaña">
+    <section class="stage" id="stage">
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+      <div class="brand-lockup"><img src="Leasing Tim /Leasing Tim Design System/assets/logo.png" alt="Leasing Tim"></div>
+
+      <article class="slide slide--soft is-active" id="slide-1" data-title="La campaña que necesitamos construir">
+        <div class="title-layout">
+          <div>
+            <p class="eyebrow">Requisitos de campaña · Google Ads</p>
+            <h1>La campaña que necesitamos construir</h1>
+            <p class="lead">Una ruta de generación de leads para encontrar empresas listas para invertir, cuidar su liquidez y avanzar con el activo correcto.</p>
+            <div class="title-meta"><span><strong>Cliente</strong><br>Leasing Tim</span><span><strong>Zona</strong><br>Bajío</span><span><strong>Enfoque</strong><br>B2B</span></div>
+          </div>
+          <div class="title-mark" aria-hidden="true"><div class="title-mark__center"><strong>Crece sin descapitalizarte.</strong><span>Inteligencia financiera</span></div></div>
+        </div>
+        <div class="slide-footer"><span>Documento de requisitos</span><span>01 / 10</span></div>
+      </article>
+
+      <article class="slide" id="slide-2" data-title="La campaña debe encontrar intención real">
+        <div class="grid-2">
+          <div><p class="eyebrow">01 · Objetivo</p><h2>La campaña debe encontrar intención real, no solo tráfico.</h2><p class="lead">El objetivo es generar solicitudes de precalificación de empresas y personas físicas con actividad empresarial que necesitan adquirir un activo.</p></div>
+          <div><div class="quote"><p>Menos leads, pero con mayor posibilidad de convertirse en una operación.</p><small>Principio rector definido en la junta</small></div><ul class="list"><li><strong>Foco:</strong> calidad del lead.</li><li><strong>Inicio:</strong> cuenta nueva, sin histórico.</li><li><strong>Región:</strong> únicamente Bajío.</li><li><strong>Producto principal:</strong> arrendamiento puro.</li></ul></div>
+        </div>
+        <div class="slide-footer"><span>El éxito se mide después del formulario.</span><span>02 / 10</span></div>
+      </article>
+
+      <article class="slide slide--soft" id="slide-3" data-title="El arrendamiento puro es el foco">
+        <div><p class="eyebrow">02 · Oferta</p><h2>El arrendamiento puro es el foco comercial.</h2><p class="lead">La propuesta debe hablarle a empresas que necesitan activos productivos y quieren conservar capacidad financiera para operar.</p><div class="stat-row"><div class="stat"><strong>90%</strong><span>del enfoque comercial informado corresponde a arrendamiento puro.</span></div><div class="stat"><strong>$500k</strong><span>ticket promedio deseado, aproximadamente.</span></div><div class="stat"><strong>&lt;24h</strong><span>precalificación a comunicar solo si se confirma el proceso.</span></div></div></div>
+        <div class="slide-footer"><span>Arrendamiento primero; otros productos requieren mensajes propios.</span><span>03 / 10</span></div>
+      </article>
+
+      <article class="slide" id="slide-4" data-title="No buscamos cualquier lead">
+        <div class="grid-2"><div><p class="eyebrow">03 · Calificación</p><h2>No buscamos cualquier lead.</h2><p class="lead">La campaña debe ayudar a ventas desde el primer contacto, filtrando el perfil que sí hace sentido para Leasing Tim.</p><details class="details"><summary>Ver filtros que deben aparecer en el formulario</summary><ul><li>Tipo de persona y empresa.</li><li>Más de dos años de operación.</li><li>Tipo y valor aproximado del activo.</li><li>Momento estimado de compra.</li></ul></details></div><div class="filters"><div class="filter-box"><h3>Sí buscamos</h3><p>Dueños, directores o responsables de finanzas de empresas que están expandiendo, renovando o equipando su operación.</p></div><div class="filter-box filter-box--dark"><h3>No buscamos</h3><p>Asalariados sin actividad empresarial, gobierno, agricultura primaria, vivienda y solicitudes de bajo valor.</p></div></div></div>
+        <div class="slide-footer"><span>El filtro no es una barrera: protege la calidad de la conversación.</span><span>04 / 10</span></div>
+      </article>
+
+      <article class="slide slide--dark" id="slide-5" data-title="La búsqueda se organiza por activo">
+        <div><p class="eyebrow">04 · Arquitectura</p><h2>La búsqueda se organiza por activo, no por un mensaje genérico.</h2><p class="lead">Cada intención necesita su propio lenguaje, página de destino y criterio de calificación.</p><div class="asset-map"><div class="asset"><small>Movilidad</small><strong>Vehículos de alta gama y media gama</strong></div><div class="asset"><small>Movilidad</small><strong>Transporte empresarial</strong></div><div class="asset"><small>Industria</small><strong>Maquinaria pesada</strong></div><div class="asset"><small>Salud</small><strong>Equipo médico</strong></div><div class="asset"><small>Energía</small><strong>Proyectos fotovoltaicos</strong></div><div class="asset"><small>Base</small><strong>Otros activos fijos elegibles</strong></div></div></div>
+        <div class="slide-footer"><span>Una categoría clara mejora el mensaje y la calificación.</span><span>05 / 10</span></div>
+      </article>
+
+      <article class="slide slide--soft" id="slide-6" data-title="El diferencial es reducir fricción">
+        <div class="grid-2"><div><p class="eyebrow">05 · Propuesta</p><h2>El diferencial es reducir fricción sin dejar de asesorar.</h2><p class="lead">La conversación debe sentirse rápida, clara y cercana: antes de pedir documentos, el cliente entiende si vale la pena avanzar.</p></div><div><div class="stat-row" style="margin-top:0;grid-template-columns:1fr 1fr"><div class="stat"><strong>&lt;24h</strong><span>Precalificación inicial, por confirmar operativamente.</span></div><div class="stat"><strong>Digital</strong><span>Liga y firma electrónica dentro del proceso.</span></div></div><ul class="list"><li>Conservar liquidez para la operación.</li><li>Evaluar el momento de expansión o renovación.</li><li>Recibir una conversación consultiva, no una venta genérica.</li></ul></div></div>
+        <div class="slide-footer"><span>Las promesas fiscales y comparativas requieren validación jurídica.</span><span>06 / 10</span></div>
+      </article>
+
+      <article class="slide slide--dark" id="slide-7" data-title="El recorrido convierte intención en lead calificado">
+        <div><p class="eyebrow">06 · Embudo</p><h2>El recorrido convierte intención en lead calificado.</h2><p class="lead">La experiencia debe ser corta para el usuario y útil para el equipo comercial.</p><div class="pipeline"><div class="pipeline-step"><span>01</span><strong>Búsqueda de alta intención</strong></div><div class="pipeline-step"><span>02</span><strong>Anuncio por activo</strong></div><div class="pipeline-step"><span>03</span><strong>Landing específica</strong></div><div class="pipeline-step"><span>04</span><strong>Formulario filtrado</strong></div><div class="pipeline-step"><span>05</span><strong>Evaluación comercial</strong></div></div></div>
+        <div class="slide-footer"><span>El envío del formulario es el inicio de la evaluación, no el final.</span><span>07 / 10</span></div>
+      </article>
+
+      <article class="slide" id="slide-8" data-title="El formulario debe calificar antes de pasar a ventas">
+        <div class="form-layout"><div><p class="eyebrow">07 · Datos</p><h2>El formulario debe calificar antes de pasar a ventas.</h2><p class="lead">La información mínima debe permitir distinguir una oportunidad comercial de una consulta fuera de perfil.</p></div><div class="form-columns"><div class="form-field"><small>Empresa</small><strong>Tipo de persona y antigüedad</strong></div><div class="form-field"><small>Decisor</small><strong>Nombre, puesto y contacto</strong></div><div class="form-field"><small>Activo</small><strong>Categoría y descripción</strong></div><div class="form-field"><small>Monto</small><strong>Valor aproximado y anticipo</strong></div><div class="form-field form-field--full"><small>Momento</small><strong>Expansión, renovación, reemplazo o equipamiento nuevo</strong></div><div class="form-field form-field--full"><small>Consentimiento</small><strong>Aviso de privacidad y autorización de contacto</strong></div></div></div>
+        <div class="slide-footer"><span>Menos fricción para el cliente; más contexto para el asesor.</span><span>08 / 10</span></div>
+      </article>
+
+      <article class="slide slide--soft" id="slide-9" data-title="Mediremos calidad, no solo volumen">
+        <div class="measure"><div class="measure-ring-wrap"><div class="measure-ring"><div class="measure-ring__label"><strong>Lead</strong><span>calificado</span></div></div></div><div><p class="eyebrow">08 · Medición</p><h2>Mediremos calidad, no solo volumen.</h2><p class="lead">La optimización debe evolucionar desde el clic hacia la posibilidad real de aprobación.</p><ul class="list"><li>Formulario enviado.</li><li>Precalificación iniciada y completada.</li><li>Lead aceptado por ventas.</li><li>Lead calificado.</li><li>Solicitud aprobada.</li></ul></div></div>
+        <div class="slide-footer"><span>El costo por lead solo importa junto con su calidad.</span><span>09 / 12</span></div>
+      </article>
+
+      <article class="slide slide--soft" id="slide-10" data-title="Mensajes clave para validar">
+        <div class="grid-2"><div><p class="eyebrow">09 · Mensajería</p><h2>Estas son propuestas de mensajes para validar con el cliente.</h2><p class="lead">Son rutas iniciales para anuncios de búsqueda. Antes de publicarlas, hay que confirmar condiciones comerciales, fiscales y operativas.</p></div><div><div class="quote"><p>El activo correcto, en el momento correcto.</p><small>Plataforma creativa sugerida</small></div><ul class="list"><li><strong>Liquidez:</strong> adquiere el equipo que tu empresa necesita sin descapitalizarte.</li><li><strong>Velocidad:</strong> conoce tu precalificación en menos de 24 horas.</li><li><strong>Flexibilidad:</strong> encuentra opciones de arrendamiento para vehículos y equipo empresarial.</li><li><strong>Asesoría:</strong> recibe orientación para estructurar tu próximo proyecto de inversión.</li><li><strong>Movilidad:</strong> renueva tus vehículos empresariales sin frenar tu operación.</li><li><strong>Equipo:</strong> equipa tu clínica, industria o proyecto con una solución alineada a tu empresa.</li></ul></div></div>
+        <div class="slide-footer"><span>Mensajes sujetos a validación comercial, fiscal y jurídica.</span><span>10 / 12</span></div>
+      </article>
+
+      <article class="slide slide--dark" id="slide-11" data-title="Alineación de canales y parrilla de contenido">
+        <div class="grid-2"><div><p class="eyebrow">10 · Ecosistema</p><h2>Alineemos los canales antes de lanzar.</h2><p class="lead">La campaña ganará fuerza si Google Ads y las publicaciones actuales de Meta comparten los mismos mensajes.</p><ul class="list"><li>Reforzar liquidez, rapidez y asesoría.</li><li>Evaluar también LinkedIn para ampliar el alcance B2B.</li></ul></div><div><div class="stat-row" style="margin-top:0;grid-template-columns:1fr"><div class="stat"><strong>1 mes gratis</strong><span>para alinear las publicaciones actuales de Meta con la campaña.</span></div><div class="stat"><strong>$5,000</strong><span>valor de referencia de esta bonificación.</span></div></div><a class="presentation-link" href="https://parrilla-leasing.onrender.com/" target="_blank" rel="noopener noreferrer">Abrir parrilla de contenido ↗</a></div></div>
+        <div class="slide-footer"><span>La bonificación queda sujeta a alcance y condiciones de implementación.</span><span>11 / 13</span></div>
+      </article>
+
+      <article class="slide slide--soft" id="slide-12" data-title="También incluiremos gratis el rediseño web">
+        <div class="grid-2"><div><p class="eyebrow">11 · Experiencia digital</p><h2>También incluiremos gratis el rediseño web.</h2><p class="lead">Una experiencia más clara ayudará a convertir mejor el tráfico de Google Ads.</p><ul class="list"><li>Más claridad y confianza.</li><li>Un camino más directo hacia la precalificación.</li></ul></div><div><div class="quote"><p>Anuncio, sitio y formulario con el mismo mensaje.</p><small>Beneficio adicional incluido en la propuesta</small></div><a class="presentation-link" href="https://leasing-tim-new.onrender.com/" target="_blank" rel="noopener noreferrer">Ver rediseño web ↗</a></div></div>
+        <div class="slide-footer"><span>Rediseño incluido como apoyo a la estrategia.</span><span>12 / 13</span></div>
+      </article>
+
+      <article class="slide" id="slide-13" data-title="Para lanzar necesitamos cerrar estas decisiones">
+        <div><p class="eyebrow">12 · Próximo paso</p><h2>Para lanzar necesitamos cerrar estas decisiones.</h2><p class="lead">Marca cada punto durante la junta de arranque. La presentación guarda tu avance en este navegador.</p><div class="checklist"><label class="check"><input type="checkbox"><i></i><span>Crear cuenta y accesos de Google Ads</span></label><label class="check"><input type="checkbox"><i></i><span>Definir fecha de lanzamiento</span></label><label class="check"><input type="checkbox"><i></i><span>Confirmar preguntas de formulario</span></label><label class="check"><input type="checkbox"><i></i><span>Validar mensajes</span></label><label class="check"><input type="checkbox"><i></i><span>Definir recepción y seguimiento de leads</span></label><label class="check"><input type="checkbox"><i></i><span>Probar el embudo con un lead de prueba</span></label><label class="check"><input type="checkbox"><i></i><span>Revisar calidad durante la primera semana</span></label></div></div>
+        <div class="slide-footer"><span>Decisión de lanzamiento: campaña B2B, regional y orientada a calidad.</span><span>13 / 13</span></div>
+      </article>
+    </section>
+
+    <nav class="controls" aria-label="Controles de presentación">
+      <div class="control-group"><button class="control-button" id="prev" type="button" aria-label="Diapositiva anterior">←</button><button class="control-button" id="next" type="button" aria-label="Siguiente diapositiva">→</button><button class="control-button" id="fullscreen" type="button" aria-label="Pantalla completa">⛶</button></div>
+      <div class="dots" id="dots" aria-label="Seleccionar diapositiva"></div>
+      <span class="hint">← → para navegar · F para pantalla completa</span>
+    </nav>
+  </main>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const dots = document.querySelector('#dots');
+      const progress = document.querySelector('#progress-bar');
+      let current = 0;
+      slides.forEach((slide, index) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot';
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Ir a ${index + 1}: ${slide.dataset.title}`);
+        dot.addEventListener('click', () => goTo(index));
+        dots.append(dot);
+      });
+      const goTo = (index) => {
+        const next = Math.max(0, Math.min(index, slides.length - 1));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('is-active', i === next);
+          slide.classList.toggle('is-before', i < next);
+          slide.setAttribute('aria-hidden', i === next ? 'false' : 'true');
+        });
+        [...dots.children].forEach((dot, i) => dot.classList.toggle('is-active', i === next));
+        current = next;
+        progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+        history.replaceState(null, '', `#slide-${current + 1}`);
+      };
+      const step = (amount) => goTo(current + amount);
+      document.querySelector('#prev').addEventListener('click', () => step(-1));
+      document.querySelector('#next').addEventListener('click', () => step(1));
+      document.querySelector('#fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') { event.preventDefault(); step(1); }
+        if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); step(-1); }
+        if (event.key.toLowerCase() === 'f') document.querySelector('#fullscreen').click();
+        if (event.key === 'Home') goTo(0);
+        if (event.key === 'End') goTo(slides.length - 1);
+      });
+      const hashIndex = Number(location.hash.replace('#slide-', '')) - 1;
+      goTo(Number.isInteger(hashIndex) && hashIndex >= 0 ? hashIndex : 0);
+    })();
+  </script>
+</body>
+</html>
